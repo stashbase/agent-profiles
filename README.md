@@ -1,0 +1,38 @@
+# Agent profiles
+
+Ready-made [Stashbase](https://stashbase.dev) profiles for coding agents like Claude Code and Codex. Each one decides what the agent can reach: files, hosts, API requests and MCP tools. Credentials stay out of the agent: it gets placeholders, and the Stashbase Agent Proxy adds the real value only to requests the profile allows.
+
+| Profile | Allows | Blocks | Account |
+|---|---|---|---|
+| [protect-env](profiles/protect-env.toml) | Your project | Reading or writing `.env`, every other host | No |
+| [packages-only](profiles/packages-only.toml) | npm and PyPI installs | Every other host | No |
+| [github-read-only](profiles/github-read-only.toml) | `GET` on api.github.com | Any write; the token itself | No |
+| [github-issues](profiles/github-issues.toml) | Opening issues in one repo, title and body only | Other repos, other fields, other requests | No |
+| [stripe-read-only](profiles/stripe-read-only.toml) | Customer lookups | Refunds, charges, every other call | No |
+| [linear-mcp-read-only](profiles/linear-mcp-read-only.toml) | `list_issues`, `get_issue` | Creating, editing or deleting issues | Free |
+
+## Use one
+
+```bash
+curl -fsSL https://stashbase.dev/cli/install.sh | bash
+mkdir -p .stashbase/agents
+curl -fsSL https://raw.githubusercontent.com/stashbase/agent-profiles/main/profiles/protect-env.toml \
+  -o .stashbase/agents/protect-env.toml
+stashbase agent run --profile protect-env -- claude
+```
+
+Each file starts with a comment saying what it allows, what it blocks, and what to replace. The profiles use Claude Code's hosts; for Codex, swap them for `chatgpt.com`, `*.chatgpt.com` and `api.openai.com` and run `-- codex`.
+
+Before relying on a profile, check it with:
+
+```bash
+stashbase agent validate --profile protect-env
+```
+
+## Learn more
+
+- [How profiles work](https://docs.stashbase.dev/agents/profiles)
+- [Credential rules](https://docs.stashbase.dev/agents/credential-rules) and [MCP rules](https://docs.stashbase.dev/agents/mcp)
+- [Why coding agents need access control](https://stashbase.dev/blog/why-coding-agents-need-access-control)
+
+Found a profile that's wrong or missing? Open an issue.

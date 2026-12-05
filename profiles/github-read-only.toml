@@ -1,0 +1,20 @@
+# github-read-only: the agent reads GitHub with a token it never sees.
+# Allows: GET requests to api.github.com.  Blocks: any write, the token itself.
+# Put GH_TOKEN=ghp_... in ~/.secrets/agent.env (use your absolute path below).
+# No account needed.
+# Claude Code. For Codex, replace these two hosts with "chatgpt.com", "*.chatgpt.com", "api.openai.com".
+egress_hosts = ["api.anthropic.com", "platform.claude.com"]
+
+file = "/Users/you/.secrets/agent.env"
+
+[secrets.GH_TOKEN]
+[[secrets.GH_TOKEN.rules]]
+effect = "allow"
+hosts = ["api.github.com"]
+methods = ["GET"]
+paths = ["/*"]
+
+[filesystem]
+# Keeps the agent from reading the real token straight from the file.
+deny_read = ["~/.secrets", ".env"]
+deny_write = [".env"]

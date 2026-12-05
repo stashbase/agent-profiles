@@ -1,0 +1,19 @@
+# stripe-read-only: the agent can look up Stripe customers, nothing else.
+# Allows: GET /v1/customers/* on api.stripe.com.  Blocks: refunds, charges, every other call.
+# Put STRIPE_API_KEY=sk_... in ~/.secrets/agent.env (use your absolute path below).
+# No account needed.
+# Claude Code. For Codex, replace these two hosts with "chatgpt.com", "*.chatgpt.com", "api.openai.com".
+egress_hosts = ["api.anthropic.com", "platform.claude.com", "api.stripe.com"]
+
+file = "/Users/you/.secrets/agent.env"
+
+[secrets.STRIPE_API_KEY]
+[[secrets.STRIPE_API_KEY.rules]]
+effect = "allow"
+hosts = ["api.stripe.com"]
+methods = ["GET"]
+paths = ["/v1/customers/*"]
+
+[filesystem]
+deny_read = ["~/.secrets", ".env"]
+deny_write = [".env"]

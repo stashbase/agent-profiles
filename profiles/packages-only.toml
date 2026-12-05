@@ -1,0 +1,15 @@
+# packages-only: install from npm and PyPI, nothing else reachable.
+# Allows: npm and PyPI registries.  Blocks: every other host.
+# No account needed.
+# Claude Code. For Codex, replace these two hosts with "chatgpt.com", "*.chatgpt.com", "api.openai.com".
+egress_hosts = [
+  "api.anthropic.com",
+  "platform.claude.com",
+  "registry.npmjs.org",
+  "pypi.org",
+  "files.pythonhosted.org",
+]
+
+[filesystem]
+deny_read = [".env"]
+deny_write = [".env"]

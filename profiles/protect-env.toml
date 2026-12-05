@@ -1,0 +1,9 @@
+# protect-env: the agent can't read or write .env files.
+# Allows: your project, Claude's API.  Blocks: .env, every other host.
+# No account needed.
+# Claude Code. For Codex, replace these two hosts with "chatgpt.com", "*.chatgpt.com", "api.openai.com".
+egress_hosts = ["api.anthropic.com", "platform.claude.com"]
+
+[filesystem]
+deny_read = [".env"]
+deny_write = [".env"]

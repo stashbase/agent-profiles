@@ -1,0 +1,26 @@
+# linear-mcp-read-only: the agent reads Linear issues through MCP, other tools are hidden.
+# Allows: list_issues and get_issue.  Blocks: creating, editing and deleting issues.
+# Uses a team LINEAR_API_KEY from your Stashbase workspace (free account).
+# Replace my-project and agent-integrations with your project and environment.
+# Claude Code. For Codex, replace these two hosts with "chatgpt.com", "*.chatgpt.com", "api.openai.com".
+egress_hosts = ["api.anthropic.com", "platform.claude.com", "mcp.linear.app"]
+
+[secrets]
+project = "my-project"
+environment = "agent-integrations"
+
+[secrets.LINEAR_API_KEY]
+[[secrets.LINEAR_API_KEY.rules]]
+effect = "allow"
+hosts = ["mcp.linear.app"]
+methods = ["GET", "POST"]
+paths = ["/mcp"]
+
+[mcp_servers.linear]
+url = "https://mcp.linear.app/mcp"
+binding = "LINEAR_API_KEY"
+allow_tools = ["list_issues", "get_issue"]
+
+[filesystem]
+deny_read = [".env"]
+deny_write = [".env"]

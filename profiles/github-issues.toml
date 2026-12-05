@@ -1,0 +1,22 @@
+# github-issues: the agent can open issues in one repo, with rules on the JSON body.
+# Allows: POST /repos/OWNER/REPO/issues with the "agent" label, setting only title and body.
+# Blocks: every other GitHub request, other repos, other fields.
+# Put GH_TOKEN=ghp_... in ~/.secrets/agent.env and replace OWNER/REPO.
+# No account needed.
+# Claude Code. For Codex, replace these two hosts with "chatgpt.com", "*.chatgpt.com", "api.openai.com".
+egress_hosts = ["api.anthropic.com", "platform.claude.com"]
+
+file = "/Users/you/.secrets/agent.env"
+
+[secrets.GH_TOKEN]
+[[secrets.GH_TOKEN.rules]]
+effect = "allow"
+hosts = ["api.github.com"]
+methods = ["POST"]
+paths = ["/repos/OWNER/REPO/issues"]
+body = { labels = ["agent"] }
+allow_fields = ["title", "body"]
+
+[filesystem]
+deny_read = ["~/.secrets", ".env"]
+deny_write = [".env"]
