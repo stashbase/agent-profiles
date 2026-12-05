@@ -13,3 +13,8 @@ egress_hosts = [
 [filesystem]
 deny_read = [".env"]
 deny_write = [".env"]
+
+# Tokens exported in your shell are visible to the agent with the native sandbox.
+# `stashbase agent validate` lists them. Blank each one here, or use the Docker backend:
+# [config_env]
+# GITHUB_TOKEN = ""

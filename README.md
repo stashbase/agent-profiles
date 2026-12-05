@@ -29,6 +29,17 @@ Before relying on a profile, check it with:
 stashbase agent validate --profile protect-env
 ```
 
+## Tokens already in your shell
+
+With the native sandbox, the agent inherits your shell's environment, including tokens like `GITHUB_TOKEN` you exported in `.zshrc`. `stashbase agent validate` warns about them. Blank each one in the profile:
+
+```toml
+[config_env]
+GITHUB_TOKEN = ""
+```
+
+Or run with the Docker backend (`[sandbox] backend = "docker"`), which starts with a clean environment. Best of all, stop exporting long-lived tokens from your shell.
+
 ## Learn more
 
 - [How profiles work](https://docs.stashbase.dev/agents/profiles)
