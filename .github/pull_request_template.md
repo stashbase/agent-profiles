@@ -1,4 +1,4 @@
 - [ ] Starts with a comment saying what the agent can and cannot do
 - [ ] Passes `stashbase agent validate`
 - [ ] No real secrets; file paths use `/Users/you/...`
-- [ ] Added to the table in README.md
+- [ ] Added to the table and Contributors in README.md

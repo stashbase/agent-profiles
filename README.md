@@ -44,6 +44,12 @@ Or run with the Docker backend (`[sandbox] backend = "docker"`), which starts wi
 
 Have a profile for a tool you use? Pull requests are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md). Want one that doesn't exist yet? [Request it](../../issues/new?template=profile-request.md).
 
+Not ready for a pull request? Share your profile or ask how to write one in [Discussions](../../discussions).
+
+## Contributors
+
+Thanks to everyone who has contributed a profile. Add yourself here in your pull request.
+
 ## Learn more
 
 - [How profiles work](https://docs.stashbase.dev/agents/profiles)

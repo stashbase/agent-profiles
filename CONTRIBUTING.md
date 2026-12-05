@@ -15,8 +15,12 @@ Profiles for the tools you use help everyone. Good candidates: an API with a rea
    rm -rf .stashbase
    ```
    A missing secrets file is expected; create a dummy one to check the rest.
-6. Add a row to the table in `README.md` and open a pull request.
+6. Add a row to the table in `README.md`, add your name to Contributors, and open a pull request. We'll credit you when we share the profile.
 
 ## Ask for one
 
 No time to write it? [Open a profile request](../../issues/new?template=profile-request.md) with the tool and what the agent should be allowed to do.
+
+## Not sure yet?
+
+Post a draft or a question in [Discussions](../../discussions).
