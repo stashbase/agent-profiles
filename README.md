@@ -40,6 +40,10 @@ GITHUB_TOKEN = ""
 
 Or run with the Docker backend (`[sandbox] backend = "docker"`), which starts with a clean environment. Best of all, stop exporting long-lived tokens from your shell.
 
+## Contribute
+
+Have a profile for a tool you use? Pull requests are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md). Want one that doesn't exist yet? [Request it](../../issues/new?template=profile-request.md).
+
 ## Learn more
 
 - [How profiles work](https://docs.stashbase.dev/agents/profiles)
