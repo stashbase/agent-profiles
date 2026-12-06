@@ -1,12 +1,19 @@
 # supabase-mcp-read-only: the agent inspects your Supabase project, read-only.
 # Allows: listing tables and extensions, reading logs, advisors and docs, read-only SQL.  Blocks: migrations, writes, branching, pausing projects, reading API keys.
-# Put SUPABASE_ACCESS_TOKEN=sbp_... in ~/.secrets/agent.env. No account needed.
+# Uses SUPABASE_ACCESS_TOKEN from a team project in your Stashbase workspace (free account).
+# Replace my-project and agent-integrations with your project and environment.
 # Register the server once, then run:
 #   claude mcp add supabase -- stashbase agent mcp connect supabase
 # Claude Code. For Codex, replace these two hosts with "chatgpt.com", "*.chatgpt.com", "api.openai.com".
 egress_hosts = ["api.anthropic.com", "platform.claude.com", "registry.npmjs.org", "api.supabase.com", "supabase.com"]
 
-file = "/Users/you/.secrets/agent.env"
+[secrets]
+project = "my-project"
+environment = "agent-integrations"
+
+# Or read the secret from a local file instead (no account needed). Delete the [secrets]
+# block above, uncomment this line, and add "~/.secrets" to deny_read below:
+# file = "/Users/you/.secrets/agent.env"
 
 [secrets.SUPABASE_ACCESS_TOKEN]
 [[secrets.SUPABASE_ACCESS_TOKEN.rules]]
@@ -63,7 +70,7 @@ path = "/v1/projects/abc/api-keys"
 expect = "deny"
 
 [filesystem]
-deny_read = ["~/.secrets", ".env"]
+deny_read = [".env"]
 deny_write = [".env"]
 
 # Tokens exported in your shell are visible to the agent with the native sandbox.

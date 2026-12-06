@@ -1,10 +1,17 @@
 # vercel-deployments-read-only: the agent reads deployments, build logs and projects to debug a failed build.
 # Allows: GET on deployments, deployment events and projects.  Blocks: creating deployments, any write, reading or editing env vars.
-# Put VERCEL_TOKEN=... in ~/.secrets/agent.env. No account needed.
+# Uses VERCEL_TOKEN from a team project in your Stashbase workspace (free account).
+# Replace my-project and agent-integrations with your project and environment.
 # Claude Code. For Codex, replace these two hosts with "chatgpt.com", "*.chatgpt.com", "api.openai.com".
 egress_hosts = ["api.anthropic.com", "platform.claude.com", "api.vercel.com"]
 
-file = "/Users/you/.secrets/agent.env"
+[secrets]
+project = "my-project"
+environment = "agent-integrations"
+
+# Or read the secret from a local file instead (no account needed). Delete the [secrets]
+# block above, uncomment this line, and add "~/.secrets" to deny_read below:
+# file = "/Users/you/.secrets/agent.env"
 
 [secrets.VERCEL_TOKEN]
 [[secrets.VERCEL_TOKEN.rules]]
@@ -21,7 +28,7 @@ methods = ["GET"]
 paths = ["/*/projects/*/env*"]
 
 [filesystem]
-deny_read = ["~/.secrets", ".env"]
+deny_read = [".env"]
 deny_write = [".env"]
 
 [[policy_tests]]

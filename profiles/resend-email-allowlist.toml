@@ -1,10 +1,17 @@
 # resend-email-allowlist: the agent can send email through Resend, but only to addresses you list.
 # Allows: POST /emails from one sender to listed recipients, setting only subject and text.  Blocks: other recipients, cc/bcc, attachments, every other Resend call.
-# Put RESEND_API_KEY=re_... in ~/.secrets/agent.env, and replace the sender and recipients. No account needed.
+# Uses RESEND_API_KEY from a team project in your Stashbase workspace (free account).
+# Replace my-project and agent-integrations with your project and environment.
 # Claude Code. For Codex, replace these two hosts with "chatgpt.com", "*.chatgpt.com", "api.openai.com".
 egress_hosts = ["api.anthropic.com", "platform.claude.com", "api.resend.com"]
 
-file = "/Users/you/.secrets/agent.env"
+[secrets]
+project = "my-project"
+environment = "agent-integrations"
+
+# Or read the secret from a local file instead (no account needed). Delete the [secrets]
+# block above, uncomment this line, and add "~/.secrets" to deny_read below:
+# file = "/Users/you/.secrets/agent.env"
 
 [secrets.RESEND_API_KEY]
 [[secrets.RESEND_API_KEY.rules]]
@@ -16,7 +23,7 @@ body = { from = "Acme <noreply@acme.com>", to = ["me@acme.com", "team@acme.com"]
 allow_fields = ["subject", "text"]
 
 [filesystem]
-deny_read = ["~/.secrets", ".env"]
+deny_read = [".env"]
 deny_write = [".env"]
 
 [[policy_tests]]
