@@ -15,6 +15,9 @@ Ready-made [Stashbase](https://stashbase.dev) profiles for coding agents like Cl
 | [slack-post-one-channel](profiles/slack-post-one-channel.toml) | Posting `text` to one channel | Other channels, other fields, other Slack methods | No |
 | [openai-api-limited](profiles/openai-api-limited.toml) | Responses, chat completions, embeddings, model list | Files, fine-tuning, batches, admin endpoints | No |
 | [docker-clean-env](profiles/docker-clean-env.toml) | Your project, in a container with an empty environment | Every token in your shell, every other host | No |
+| [supabase-mcp-read-only](profiles/supabase-mcp-read-only.toml) | Supabase MCP: schema, logs, advisors, read-only SQL | Migrations, writes, reading API keys | No |
+| [vercel-deployments-read-only](profiles/vercel-deployments-read-only.toml) | Reading deployments, build logs and projects | New deployments, any write, env vars | No |
+| [resend-email-allowlist](profiles/resend-email-allowlist.toml) | Sending email to listed recipients, subject and text only | Other recipients, cc/bcc, every other Resend call | No |
 
 ## Use one
 

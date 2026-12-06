@@ -1,0 +1,52 @@
+# resend-email-allowlist: the agent can send email through Resend, but only to addresses you list.
+# Allows: POST /emails from one sender to listed recipients, setting only subject and text.  Blocks: other recipients, cc/bcc, attachments, every other Resend call.
+# Put RESEND_API_KEY=re_... in ~/.secrets/agent.env, and replace the sender and recipients. No account needed.
+# Claude Code. For Codex, replace these two hosts with "chatgpt.com", "*.chatgpt.com", "api.openai.com".
+egress_hosts = ["api.anthropic.com", "platform.claude.com", "api.resend.com"]
+
+file = "/Users/you/.secrets/agent.env"
+
+[secrets.RESEND_API_KEY]
+[[secrets.RESEND_API_KEY.rules]]
+effect = "allow"
+hosts = ["api.resend.com"]
+methods = ["POST"]
+paths = ["/emails"]
+body = { from = "Acme <noreply@acme.com>", to = ["me@acme.com", "team@acme.com"] }
+allow_fields = ["subject", "text"]
+
+[filesystem]
+deny_read = ["~/.secrets", ".env"]
+deny_write = [".env"]
+
+[[policy_tests]]
+name = "email to a listed recipient"
+secret = "RESEND_API_KEY"
+method = "POST"
+host = "api.resend.com"
+path = "/emails"
+body = '{"from": "Acme <noreply@acme.com>", "to": ["me@acme.com"], "subject": "Hi", "text": "Hello"}'
+expect = "allow"
+
+[[policy_tests]]
+name = "unlisted recipient is refused"
+secret = "RESEND_API_KEY"
+method = "POST"
+host = "api.resend.com"
+path = "/emails"
+body = '{"from": "Acme <noreply@acme.com>", "to": ["customer@gmail.com"], "subject": "Hi", "text": "Hello"}'
+expect = "deny"
+
+[[policy_tests]]
+name = "bcc is refused"
+secret = "RESEND_API_KEY"
+method = "POST"
+host = "api.resend.com"
+path = "/emails"
+body = '{"from": "Acme <noreply@acme.com>", "to": ["me@acme.com"], "bcc": ["x@evil.com"], "text": "Hi"}'
+expect = "deny"
+
+# Tokens exported in your shell are visible to the agent with the native sandbox.
+# `stashbase agent validate` lists them. Blank each one here, or use the Docker backend:
+# [config_env]
+# GITHUB_TOKEN = ""
