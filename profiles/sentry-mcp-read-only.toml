@@ -1,17 +1,17 @@
 # sentry-mcp-read-only: the agent reads Sentry errors while debugging, nothing else.
-# Allows: searching and reading issues, events and stack traces.  Blocks: updating, resolving or deleting anything.
+# Allows: searching and reading issues, events and stack traces, on sentry.io and its regional hosts (us., de.).  Blocks: updating, resolving or deleting anything.
 # Put SENTRY_ACCESS_TOKEN=... in ~/.secrets/agent.env (a token with read scopes only). No account needed.
 # Register the server once, then run:
 #   claude mcp add sentry -- stashbase agent mcp connect sentry
 # Claude Code. For Codex, replace these two hosts with "chatgpt.com", "*.chatgpt.com", "api.openai.com".
-egress_hosts = ["api.anthropic.com", "platform.claude.com", "registry.npmjs.org", "sentry.io"]
+egress_hosts = ["api.anthropic.com", "platform.claude.com", "registry.npmjs.org", "sentry.io", "*.sentry.io"]
 
 file = "/Users/you/.secrets/agent.env"
 
 [secrets.SENTRY_ACCESS_TOKEN]
 [[secrets.SENTRY_ACCESS_TOKEN.rules]]
 effect = "allow"
-hosts = ["sentry.io"]
+hosts = ["sentry.io", "*.sentry.io"]
 methods = ["GET"]
 paths = ["/api/0/*"]
 
@@ -26,6 +26,14 @@ name = "read an issue"
 secret = "SENTRY_ACCESS_TOKEN"
 method = "GET"
 host = "sentry.io"
+path = "/api/0/issues/123/"
+expect = "allow"
+
+[[policy_tests]]
+name = "read an issue on the US region"
+secret = "SENTRY_ACCESS_TOKEN"
+method = "GET"
+host = "us.sentry.io"
 path = "/api/0/issues/123/"
 expect = "allow"
 
