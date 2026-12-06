@@ -19,6 +19,8 @@ Ready-made [Stashbase](https://stashbase.dev) profiles for coding agents like Cl
 | [vercel-deployments-read-only](profiles/vercel-deployments-read-only.toml) | Reading deployments, build logs and projects | New deployments, any write, env vars | Free |
 | [resend-email-allowlist](profiles/resend-email-allowlist.toml) | Sending email to listed recipients, subject and text only | Other recipients, cc/bcc, every other Resend call | Free |
 
+Need different permissions or a tool that isn’t listed? Use the [Stashbase profile skill](https://github.com/stashbase/skills#quick-start) to create a profile from a plain-English request.
+
 ## Use one
 
 ```bash
