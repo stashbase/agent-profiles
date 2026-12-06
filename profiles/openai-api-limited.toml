@@ -1,0 +1,54 @@
+# openai-api-limited: code the agent runs can call the OpenAI API, but only the endpoints you list.
+# Allows: model listing, responses, chat completions and embeddings.  Blocks: files, fine-tuning, batches, admin and billing endpoints.
+# Put OPENAI_API_KEY=sk-... in ~/.secrets/agent.env. The agent and its code only ever see a placeholder. No account needed.
+# Claude Code. For Codex, replace these two hosts with "chatgpt.com", "*.chatgpt.com", "api.openai.com".
+egress_hosts = ["api.anthropic.com", "platform.claude.com", "api.openai.com"]
+
+file = "/Users/you/.secrets/agent.env"
+
+[secrets.OPENAI_API_KEY]
+[[secrets.OPENAI_API_KEY.rules]]
+effect = "allow"
+hosts = ["api.openai.com"]
+methods = ["GET"]
+paths = ["/v1/models", "/v1/models/*"]
+
+[[secrets.OPENAI_API_KEY.rules]]
+effect = "allow"
+hosts = ["api.openai.com"]
+methods = ["POST"]
+paths = ["/v1/responses", "/v1/chat/completions", "/v1/embeddings"]
+
+[filesystem]
+deny_read = ["~/.secrets", ".env"]
+deny_write = [".env"]
+
+[[policy_tests]]
+name = "chat completion"
+secret = "OPENAI_API_KEY"
+method = "POST"
+host = "api.openai.com"
+path = "/v1/chat/completions"
+body = '{"model": "gpt-5"}'
+expect = "allow"
+
+[[policy_tests]]
+name = "file upload is refused"
+secret = "OPENAI_API_KEY"
+method = "POST"
+host = "api.openai.com"
+path = "/v1/files"
+expect = "deny"
+
+[[policy_tests]]
+name = "fine-tuning is refused"
+secret = "OPENAI_API_KEY"
+method = "POST"
+host = "api.openai.com"
+path = "/v1/fine_tuning/jobs"
+expect = "deny"
+
+# Tokens exported in your shell are visible to the agent with the native sandbox.
+# `stashbase agent validate` lists them. Blank each one here, or use the Docker backend:
+# [config_env]
+# GITHUB_TOKEN = ""

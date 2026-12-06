@@ -1,0 +1,16 @@
+# docker-clean-env: the agent runs in a Docker container that starts with an empty environment.
+# Allows: your project folder and the Claude Code hosts.  Blocks: every token exported in your shell, every other host, the rest of your disk.
+# Needs Docker running. No account needed.
+# Claude Code. For Codex, replace these two hosts with "chatgpt.com", "*.chatgpt.com", "api.openai.com".
+egress_hosts = ["api.anthropic.com", "platform.claude.com"]
+
+[sandbox]
+backend = "docker"
+
+# Only what you list here reaches the agent. Plain, non-secret settings only.
+[config_env]
+NODE_ENV = "development"
+
+[filesystem]
+deny_read = [".env"]
+deny_write = [".env"]

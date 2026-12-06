@@ -1,0 +1,47 @@
+# notion-mcp-docs: the agent reads Notion and adds new pages, but can't edit or delete existing ones.
+# Allows: search, reading pages and blocks, creating pages.  Blocks: updating, moving or deleting pages and blocks.
+# Put NOTION_TOKEN=ntn_... in ~/.secrets/agent.env (an internal integration shared with one page). No account needed.
+# Register the server once, then run:
+#   claude mcp add notion -- stashbase agent mcp connect notion
+# Claude Code. For Codex, replace these two hosts with "chatgpt.com", "*.chatgpt.com", "api.openai.com".
+egress_hosts = ["api.anthropic.com", "platform.claude.com", "registry.npmjs.org", "api.notion.com"]
+
+file = "/Users/you/.secrets/agent.env"
+
+[secrets.NOTION_TOKEN]
+[[secrets.NOTION_TOKEN.rules]]
+effect = "allow"
+hosts = ["api.notion.com"]
+methods = ["GET", "POST"]
+paths = ["/v1/search", "/v1/pages", "/v1/pages/*", "/v1/blocks/*/children"]
+
+[mcp_servers.notion]
+command = "npx"
+args = ["-y", "@notionhq/notion-mcp-server"]
+env = { NOTION_TOKEN = { binding = "NOTION_TOKEN" } }
+allow_tools = ["API-post-search", "API-retrieve-a-page", "API-get-block-children", "API-post-page"]
+
+[[policy_tests]]
+name = "search"
+secret = "NOTION_TOKEN"
+method = "POST"
+host = "api.notion.com"
+path = "/v1/search"
+expect = "allow"
+
+[[policy_tests]]
+name = "deleting a block is refused"
+secret = "NOTION_TOKEN"
+method = "DELETE"
+host = "api.notion.com"
+path = "/v1/blocks/abc"
+expect = "deny"
+
+[filesystem]
+deny_read = ["~/.secrets", ".env"]
+deny_write = [".env"]
+
+# Tokens exported in your shell are visible to the agent with the native sandbox.
+# `stashbase agent validate` lists them. Blank each one here, or use the Docker backend:
+# [config_env]
+# GITHUB_TOKEN = ""
