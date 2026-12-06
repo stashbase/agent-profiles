@@ -1,0 +1,47 @@
+# sentry-mcp-read-only: the agent reads Sentry errors while debugging, nothing else.
+# Allows: searching and reading issues, events and stack traces.  Blocks: updating, resolving or deleting anything.
+# Put SENTRY_ACCESS_TOKEN=... in ~/.secrets/agent.env (a token with read scopes only). No account needed.
+# Register the server once, then run:
+#   claude mcp add sentry -- stashbase agent mcp connect sentry
+# Claude Code. For Codex, replace these two hosts with "chatgpt.com", "*.chatgpt.com", "api.openai.com".
+egress_hosts = ["api.anthropic.com", "platform.claude.com", "registry.npmjs.org", "sentry.io"]
+
+file = "/Users/you/.secrets/agent.env"
+
+[secrets.SENTRY_ACCESS_TOKEN]
+[[secrets.SENTRY_ACCESS_TOKEN.rules]]
+effect = "allow"
+hosts = ["sentry.io"]
+methods = ["GET"]
+paths = ["/api/0/*"]
+
+[mcp_servers.sentry]
+command = "npx"
+args = ["-y", "@sentry/mcp-server@latest"]
+env = { SENTRY_ACCESS_TOKEN = { binding = "SENTRY_ACCESS_TOKEN" } }
+allow_tools = ["whoami", "find_organizations", "find_projects", "get_issue_details", "get_event_stacktrace", "search_issues", "search_issue_events", "search_errors"]
+
+[[policy_tests]]
+name = "read an issue"
+secret = "SENTRY_ACCESS_TOKEN"
+method = "GET"
+host = "sentry.io"
+path = "/api/0/issues/123/"
+expect = "allow"
+
+[[policy_tests]]
+name = "updating an issue is refused"
+secret = "SENTRY_ACCESS_TOKEN"
+method = "PUT"
+host = "sentry.io"
+path = "/api/0/issues/123/"
+expect = "deny"
+
+[filesystem]
+deny_read = ["~/.secrets", ".env"]
+deny_write = [".env"]
+
+# Tokens exported in your shell are visible to the agent with the native sandbox.
+# `stashbase agent validate` lists them. Blank each one here, or use the Docker backend:
+# [config_env]
+# GITHUB_TOKEN = ""

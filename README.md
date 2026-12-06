@@ -10,6 +10,11 @@ Ready-made [Stashbase](https://stashbase.dev) profiles for coding agents like Cl
 | [github-issues](profiles/github-issues.toml) | Opening issues in one repo, title and body only | Other repos, other fields, other requests | No |
 | [stripe-read-only](profiles/stripe-read-only.toml) | Customer lookups | Refunds, charges, every other call | No |
 | [linear-mcp-read-only](profiles/linear-mcp-read-only.toml) | `list_issues`, `get_issue` | Creating, editing or deleting issues | Free |
+| [sentry-mcp-read-only](profiles/sentry-mcp-read-only.toml) | Sentry MCP: read issues, events, stack traces | Updating or resolving issues, alerts, projects | No |
+| [notion-mcp-docs](profiles/notion-mcp-docs.toml) | Notion MCP: search, read, create pages | Editing, moving or deleting pages and blocks | No |
+| [slack-post-one-channel](profiles/slack-post-one-channel.toml) | Posting `text` to one channel | Other channels, other fields, other Slack methods | No |
+| [openai-api-limited](profiles/openai-api-limited.toml) | Responses, chat completions, embeddings, model list | Files, fine-tuning, batches, admin endpoints | No |
+| [docker-clean-env](profiles/docker-clean-env.toml) | Your project, in a container with an empty environment | Every token in your shell, every other host | No |
 
 ## Use one
 

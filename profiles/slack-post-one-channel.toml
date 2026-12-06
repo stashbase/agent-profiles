@@ -1,0 +1,61 @@
+# slack-post-one-channel: the agent posts messages to one Slack channel, with rules on the JSON body.
+# Allows: POST chat.postMessage to one channel, setting only text.  Blocks: other channels, threads, attachments, every other Slack method.
+# Put SLACK_BOT_TOKEN=xoxb-... in ~/.secrets/agent.env and replace C0123456789 with your channel ID. No account needed.
+# Claude Code. For Codex, replace these two hosts with "chatgpt.com", "*.chatgpt.com", "api.openai.com".
+egress_hosts = ["api.anthropic.com", "platform.claude.com", "slack.com"]
+
+file = "/Users/you/.secrets/agent.env"
+
+[secrets.SLACK_BOT_TOKEN]
+[[secrets.SLACK_BOT_TOKEN.rules]]
+effect = "allow"
+hosts = ["slack.com"]
+methods = ["POST"]
+paths = ["/api/chat.postMessage"]
+body = { channel = "C0123456789" }
+allow_fields = ["text"]
+
+[filesystem]
+deny_read = ["~/.secrets", ".env"]
+deny_write = [".env"]
+
+[[policy_tests]]
+name = "post to the channel"
+secret = "SLACK_BOT_TOKEN"
+method = "POST"
+host = "slack.com"
+path = "/api/chat.postMessage"
+body = '{"channel": "C0123456789", "text": "Build is green"}'
+expect = "allow"
+
+[[policy_tests]]
+name = "other channel is refused"
+secret = "SLACK_BOT_TOKEN"
+method = "POST"
+host = "slack.com"
+path = "/api/chat.postMessage"
+body = '{"channel": "C0999999999", "text": "hi"}'
+expect = "deny"
+
+[[policy_tests]]
+name = "extra fields are refused"
+secret = "SLACK_BOT_TOKEN"
+method = "POST"
+host = "slack.com"
+path = "/api/chat.postMessage"
+body = '{"channel": "C0123456789", "text": "hi", "blocks": []}'
+expect = "deny"
+
+[[policy_tests]]
+name = "other methods are refused"
+secret = "SLACK_BOT_TOKEN"
+method = "POST"
+host = "slack.com"
+path = "/api/conversations.history"
+body = '{"channel": "C0123456789"}'
+expect = "deny"
+
+# Tokens exported in your shell are visible to the agent with the native sandbox.
+# `stashbase agent validate` lists them. Blank each one here, or use the Docker backend:
+# [config_env]
+# GITHUB_TOKEN = ""
