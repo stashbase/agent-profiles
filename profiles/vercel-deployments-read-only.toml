@@ -1,0 +1,61 @@
+# vercel-deployments-read-only: the agent reads deployments, build logs and projects to debug a failed build.
+# Allows: GET on deployments, deployment events and projects.  Blocks: creating deployments, any write, reading or editing env vars.
+# Uses VERCEL_TOKEN from a team project in your Stashbase workspace (free account).
+# Replace my-project and agent-integrations with your project and environment.
+# Claude Code. For Codex, replace these two hosts with "chatgpt.com", "*.chatgpt.com", "api.openai.com".
+egress_hosts = ["api.anthropic.com", "platform.claude.com", "api.vercel.com"]
+
+[secrets]
+project = "my-project"
+environment = "agent-integrations"
+
+# Or read the secret from a local file instead (no account needed). Delete the [secrets]
+# block above, uncomment this line, and add "~/.secrets" to deny_read below:
+# file = "/Users/you/.secrets/agent.env"
+
+[secrets.VERCEL_TOKEN]
+[[secrets.VERCEL_TOKEN.rules]]
+effect = "allow"
+hosts = ["api.vercel.com"]
+methods = ["GET"]
+paths = ["/*/deployments", "/*/deployments/*", "/*/projects", "/*/projects/*"]
+
+# Env vars hold your real secrets; a matching deny wins over the allow above.
+[[secrets.VERCEL_TOKEN.rules]]
+effect = "deny"
+hosts = ["api.vercel.com"]
+methods = ["GET"]
+paths = ["/*/projects/*/env*"]
+
+[filesystem]
+deny_read = [".env"]
+deny_write = [".env"]
+
+[[policy_tests]]
+name = "read build events"
+secret = "VERCEL_TOKEN"
+method = "GET"
+host = "api.vercel.com"
+path = "/v2/deployments/dpl_1/events"
+expect = "allow"
+
+[[policy_tests]]
+name = "env vars are refused"
+secret = "VERCEL_TOKEN"
+method = "GET"
+host = "api.vercel.com"
+path = "/v9/projects/app/env"
+expect = "deny"
+
+[[policy_tests]]
+name = "new deployment is refused"
+secret = "VERCEL_TOKEN"
+method = "POST"
+host = "api.vercel.com"
+path = "/v13/deployments"
+expect = "deny"
+
+# Tokens exported in your shell are visible to the agent with the native sandbox.
+# `stashbase agent validate` lists them. Blank each one here, or use the Docker backend:
+# [config_env]
+# GITHUB_TOKEN = ""
