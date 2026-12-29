@@ -12,6 +12,7 @@ Ready-made [Stashbase](https://stashbase.dev) profiles for coding agents like Cl
 | [linear-mcp-read-only](profiles/linear-mcp-read-only.toml) | `ListIssues`, `ListTeams` | Creating, editing or deleting issues | Free |
 | [sentry-mcp-read-only](profiles/sentry-mcp-read-only.toml) | Sentry MCP: read issues, events, stack traces | Updating or resolving issues, alerts, projects | No |
 | [notion-mcp-docs](profiles/notion-mcp-docs.toml) | Notion MCP: search, read, create pages | Editing, moving or deleting pages and blocks | No |
+| [supermemory-simple](profiles/supermemory-simple.toml) | Supermemory's Claude Code plugin, in every space the key can reach | Reading the key, using it on other hosts, every other host | No |
 | [supermemory-plugin](profiles/supermemory-plugin.toml) | Supermemory's Claude Code plugin: automatic recall and saving in one project's space | Other spaces, forgetting memories, uploads | No |
 | [supermemory-mcp-one-space](profiles/supermemory-mcp-one-space.toml) | Supermemory MCP: search and add memories in one space | Other spaces, forgetting memories, uploads | No |
 | [slack-post-one-channel](profiles/slack-post-one-channel.toml) | Posting `text` to one channel | Other channels, other fields, other Slack methods | No |

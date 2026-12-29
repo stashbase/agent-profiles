@@ -1,0 +1,17 @@
+# supermemory-simple: Supermemory's Claude Code plugin with the API key kept away from the agent.
+# Allows: everything the key can do on Supermemory, in every space, including forgetting memories.
+# Blocks: reading the key, using it on any other host, every other host.
+# To limit it to one space, use supermemory-plugin or supermemory-mcp-one-space instead.
+# Put SUPERMEMORY_API_KEY=sm_... in ~/.secrets/agent.env. No Stashbase account needed.
+# Claude Code. The plugin reads the placeholder from SUPERMEMORY_CC_API_KEY.
+egress_hosts = ["api.anthropic.com", "platform.claude.com"]
+
+file = "/Users/you/.secrets/agent.env"
+
+[secrets.SUPERMEMORY_API_KEY]
+env = "SUPERMEMORY_CC_API_KEY"
+hosts = ["api.supermemory.ai", "mcp.supermemory.ai"]
+
+[filesystem]
+deny_read = ["~/.secrets", ".env"]
+deny_write = [".env"]
