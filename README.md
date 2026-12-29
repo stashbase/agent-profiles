@@ -24,6 +24,14 @@ Ready-made [Stashbase](https://stashbase.dev) profiles for coding agents like Cl
 
 Need different permissions or a tool that isn’t listed? Use the [Stashbase profile skill](https://github.com/stashbase/skills#quick-start) to create a profile from a plain-English request.
 
+## Which Supermemory profile?
+
+| Profile | Use it when |
+|---|---|
+| [supermemory-simple](profiles/supermemory-simple.toml) | You use the Claude Code plugin and just want the API key protected |
+| [supermemory-plugin](profiles/supermemory-plugin.toml) | You use the plugin and want it kept to one project's space |
+| [supermemory-mcp-one-space](profiles/supermemory-mcp-one-space.toml) | You want the agent to choose what gets saved, through the MCP server only |
+
 ## Use one
 
 ```bash
