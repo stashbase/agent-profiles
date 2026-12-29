@@ -1,0 +1,81 @@
+# supermemory-plugin: Supermemory's Claude Code plugin, limited to this repository's space.
+# Allows: the plugin's automatic recall and saving, plus searching and adding memories by hand.
+# Blocks: other spaces, forgetting memories, every other Supermemory API call.
+# Note: the plugin saves the session, including tool calls and results.
+# Replace repo_your_project__0123456789abcdef everywhere with your project's container from /supermemory:status.
+# Put SUPERMEMORY_API_KEY=sm_... in ~/.secrets/agent.env. The plugin gets a placeholder as SUPERMEMORY_CC_API_KEY.
+# No Stashbase account needed.
+egress_hosts = ["api.anthropic.com", "platform.claude.com"]
+
+file = "/Users/you/.secrets/agent.env"
+
+[secrets.SUPERMEMORY_API_KEY]
+env = "SUPERMEMORY_CC_API_KEY"
+
+# The plugin's hooks: load the profile, search and save, in this space only.
+[[secrets.SUPERMEMORY_API_KEY.rules]]
+effect = "allow"
+hosts = ["api.supermemory.ai"]
+methods = ["POST"]
+paths = [
+  "/ns/repo_your_project__0123456789abcdef/profile",
+  "/ns/repo_your_project__0123456789abcdef/search",
+  "/ns/repo_your_project__0123456789abcdef/document",
+]
+
+# The plugin's MCP tools.
+[[secrets.SUPERMEMORY_API_KEY.rules]]
+effect = "allow"
+hosts = ["mcp.supermemory.ai"]
+methods = ["GET", "POST"]
+paths = ["/mcp"]
+
+[mcp_servers.supermemory]
+url = "https://mcp.supermemory.ai/mcp"
+binding = "SUPERMEMORY_API_KEY"
+
+# The plugin adds containerTag (the older name for namespace) to each call.
+[[mcp_servers.supermemory.tool_rules]]
+effect = "allow"
+tools = ["search_memory", "get_profile", "list_memories"]
+arguments = { containerTag = ["repo_your_project__0123456789abcdef"] }
+allow_fields = ["query", "searchMode", "limit", "cursor", "page"]
+
+[[mcp_servers.supermemory.tool_rules]]
+effect = "allow"
+tools = ["add_memory"]
+arguments = { containerTag = ["repo_your_project__0123456789abcdef"] }
+allow_fields = ["content"]
+
+[[policy_tests]]
+name = "the plugin can search this space"
+secret = "SUPERMEMORY_API_KEY"
+method = "POST"
+host = "api.supermemory.ai"
+path = "/ns/repo_your_project__0123456789abcdef/search"
+expect = "allow"
+
+[[policy_tests]]
+name = "another space is refused"
+secret = "SUPERMEMORY_API_KEY"
+method = "POST"
+host = "api.supermemory.ai"
+path = "/ns/other/search"
+expect = "deny"
+
+[[policy_tests]]
+name = "deleting from this space is refused"
+secret = "SUPERMEMORY_API_KEY"
+method = "DELETE"
+host = "api.supermemory.ai"
+path = "/ns/repo_your_project__0123456789abcdef/document"
+expect = "deny"
+
+[filesystem]
+deny_read = ["~/.secrets", ".env"]
+deny_write = [".env"]
+
+# Tokens exported in your shell are visible to the agent with the native sandbox.
+# `stashbase agent validate` lists them. Blank each one here, or use the Docker backend:
+# [config_env]
+# GITHUB_TOKEN = ""
