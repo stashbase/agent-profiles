@@ -12,6 +12,9 @@ Ready-made [Stashbase](https://stashbase.dev) profiles for coding agents like Cl
 | [linear-mcp-read-only](profiles/linear-mcp-read-only.toml) | `ListIssues`, `ListTeams` | Creating, editing or deleting issues | Free |
 | [sentry-mcp-read-only](profiles/sentry-mcp-read-only.toml) | Sentry MCP: read issues, events, stack traces | Updating or resolving issues, alerts, projects | No |
 | [notion-mcp-docs](profiles/notion-mcp-docs.toml) | Notion MCP: search, read, create pages | Editing, moving or deleting pages and blocks | No |
+| [supermemory-simple](profiles/supermemory-simple.toml) | Supermemory's Claude Code plugin, in every space the key can reach | Reading the key, using it on other hosts, every other host | No |
+| [supermemory-plugin](profiles/supermemory-plugin.toml) | Supermemory's Claude Code plugin: automatic recall and saving in one project's space | Other spaces, forgetting memories, uploads | No |
+| [supermemory-mcp-one-space](profiles/supermemory-mcp-one-space.toml) | Supermemory MCP: search and add memories in one space | Other spaces, forgetting memories, uploads | No |
 | [slack-post-one-channel](profiles/slack-post-one-channel.toml) | Posting `text` to one channel | Other channels, other fields, other Slack methods | No |
 | [openai-api-limited](profiles/openai-api-limited.toml) | Responses, chat completions, embeddings, model list | Files, fine-tuning, batches, admin endpoints | No |
 | [docker-clean-env](profiles/docker-clean-env.toml) | Your project, in a container with an empty environment | Every token in your shell, every other host | No |
@@ -20,6 +23,14 @@ Ready-made [Stashbase](https://stashbase.dev) profiles for coding agents like Cl
 | [resend-email-allowlist](profiles/resend-email-allowlist.toml) | Sending email to listed recipients, subject and text only | Other recipients, cc/bcc, every other Resend call | Free |
 
 Need different permissions or a tool that isn’t listed? Use the [Stashbase profile skill](https://github.com/stashbase/skills#quick-start) to create a profile from a plain-English request.
+
+## Which Supermemory profile?
+
+| Profile | Use it when |
+|---|---|
+| [supermemory-simple](profiles/supermemory-simple.toml) | You use the Claude Code plugin and just want the API key protected |
+| [supermemory-plugin](profiles/supermemory-plugin.toml) | You use the plugin and want it kept to one project's space |
+| [supermemory-mcp-one-space](profiles/supermemory-mcp-one-space.toml) | You want the agent to choose what gets saved, through the MCP server only |
 
 ## Use one
 
